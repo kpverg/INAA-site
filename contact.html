@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>INAATH — Επικοινωνία</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">INAATH</a>
+      <button
+        class="nav-toggle"
+        aria-label="Άνοιγμα/Κλείσιμο μενού"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+      <nav class="site-nav" aria-label="Κύρια Πλοήγηση">
+        <a href="index.html">Αρχική</a>
+        <a href="about.html">Σχετικά</a>
+        <a href="contact.html" class="active">Επικοινωνία</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section>
+        <h1>Επικοινωνία</h1>
+        <p>Στείλτε μας μήνυμα χρησιμοποιώντας τη φόρμα.</p>
+        <form class="contact-form" id="contactForm">
+          <label
+            >Όνομα
+            <input type="text" name="name" required />
+          </label>
+          <label
+            >Email
+            <input type="email" name="email" required />
+          </label>
+          <label
+            >Μήνυμα
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+          <button class="btn primary" type="submit">Αποστολή</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year"></span> INAATH.</p>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

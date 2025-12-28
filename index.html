@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="el">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ιερός Ναός</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Open Sans", sans-serif;
+        background: #f2f3f5;
+        color: #333;
+        line-height: 1.8;
+      }
+
+      header {
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+          ),
+          url("assets/img/Agios_Athanasios.jpg"), url("assets/img/wood.jpg");
+
+        /* σειρά: gradient, Άγιος (μπροστά), ξύλο (πίσω) */
+        background-size: cover, contain, cover;
+        background-repeat: no-repeat, no-repeat, no-repeat;
+        background-position: center, center, center;
+
+        color: #fff;
+        padding: 60px 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      .logo-link {
+        position: absolute;
+        top: 10px;
+        left: 20px;
+      }
+
+      .logo-link img {
+        height: 250px;
+        width: auto;
+        opacity: 0.95;
+        transition: opacity 0.3s ease;
+      }
+
+      .logo-link img:hover {
+        opacity: 1;
+      }
+
+      header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 42px;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+      }
+
+      header p {
+        font-size: 18px;
+        opacity: 0.9;
+      }
+
+      nav {
+        background: #2f4f4f;
+        padding: 12px 10px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      nav a {
+        color: #f5f5f5;
+        margin: 0 12px;
+        text-decoration: none;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+      }
+
+      nav a:hover {
+        text-decoration: underline;
+      }
+
+      /* Dropdown menu for Μυστήρια */
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .dropbtn {
+        background: transparent;
+        border: none;
+        color: #f5f5f5;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        margin: 0 12px;
+        padding: 0;
+      }
+      .dropbtn:hover {
+        text-decoration: underline;
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        left: 0;
+        top: 100%;
+        min-width: 220px;
+        background: linear-gradient(180deg, #3a3f40 0%, #2f4f4f 100%);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        border-radius: 4px;
+        padding: 10px 0;
+        z-index: 1001;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .dropdown-content a {
+        color: #f5f5f5;
+        padding: 8px 14px;
+        text-decoration: none;
+        display: block;
+        font-size: 14px;
+      }
+      .dropdown-content a:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+
+      section {
+        max-width: 1000px;
+        background: #ffffff;
+        margin: 40px auto;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        font-family: "Playfair Display", serif;
+        color: #2f4f4f;
+        font-size: 28px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 10px;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      .gallery-section {
+        background: #7b1f1f;
+        color: #fff;
+        text-align: center;
+      }
+
+      .gallery-section h2 {
+        color: #fff;
+        border: none;
+      }
+
+      .gallery-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .gallery-frame {
+        width: 420px;
+        height: 280px;
+        background: #fff;
+        padding: 10px;
+        border-radius: 6px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .gallery-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .gallery-image.active {
+        opacity: 1;
+      }
+
+      .gallery-btn {
+        background: transparent;
+        border: 2px solid #fff;
+        color: #fff;
+        font-size: 28px;
+        padding: 10px 16px;
+        cursor: pointer;
+        border-radius: 50%;
+        transition: background 0.3s;
+      }
+
+      .gallery-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .gallery-more {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 30px;
+        border: 1px solid #fff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 20px;
+        font-size: 14px;
+      }
+
+      .gallery-more:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      #logos article {
+        margin: 20px 0;
+        padding: 20px;
+        background: #f9f9f9;
+        border-left: 4px solid #2f4f4f;
+      }
+
+      #logos article h3 {
+        font-family: "Playfair Display", serif;
+        color: #2f4f4f;
+        margin-top: 0;
+      }
+
+      #logos article a {
+        color: #2f4f4f;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      #logos article a:hover {
+        text-decoration: underline;
+      }
+
+      .actions-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .action-card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border-top: 3px solid #2f4f4f;
+      }
+
+      .action-card h3 {
+        font-family: "Playfair Display", serif;
+        color: #2f4f4f;
+        margin-top: 0;
+        font-size: 20px;
+      }
+
+      .action-card p {
+        color: #666;
+        margin: 0;
+      }
+
+      #newsletter {
+        background: #2f4f4f;
+        color: #fff;
+        text-align: center;
+      }
+
+      #newsletter h2 {
+        color: #fff;
+        border: none;
+      }
+
+      #newsletter form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      #newsletter input[type="email"] {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 25px;
+        font-size: 14px;
+        width: 300px;
+        max-width: 90%;
+      }
+
+      #newsletter button {
+        padding: 12px 30px;
+        background: #7b1f1f;
+        color: #fff;
+        border: none;
+        border-radius: 25px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      #newsletter button:hover {
+        background: #5a1515;
+      }
+
+      footer {
+        background: #2f4f4f;
+        color: #f5f5f5;
+        text-align: center;
+        padding: 30px 15px;
+        font-size: 14px;
+      }
+
+      footer p {
+        margin: 0;
+        opacity: 0.85;
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 32px;
+        }
+
+        nav a {
+          display: inline-block;
+          margin: 6px 8px;
+        }
+
+        section {
+          margin: 20px 15px;
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a href="index.html" class="logo-link" aria-label="Αρχική σελίδα">
+        <img src="assets/img/inaa.png" alt="Logo" />
+      </a>
+      <h1>Ιερός Ναός</h1>
+      <p>Επίσημη ιστοσελίδα του Ιερού Ναού</p>
+    </header>
+
+    <nav>
+      <a href="#home">Αρχική</a>
+      <a href="#history">Ιστορία</a>
+      <a href="#program">Ακολουθίες</a>
+      <div class="dropdown">
+        <button class="dropbtn" aria-haspopup="true" aria-expanded="false">
+          Μυστήρια
+        </button>
+        <div class="dropdown-content" role="menu" aria-label="Μυστήρια">
+          <a href="mysteria/mysteria-exomologisi.html">Εξομολόγηση</a>
+          <a href="mysteria/mysteria-vaptisi.html">Βάπτιση</a>
+          <a href="mysteria/mysteria-gamos.html">Γάμος</a>
+          <a href="mysteria/mysteria-agamias.html">Πιστοποιητικό αγαμίας</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn" aria-haspopup="true" aria-expanded="false">
+          Ναοί
+        </button>
+        <div class="dropdown-content" role="menu" aria-label="Ναοί">
+          <a href="naoi/naoi-agios-athanasios.html">Ι.Ν. Αγ. Αθανασίου</a>
+          <a href="naoi/naoi-agia-paraskevi.html">Ι.Ν. Αγ. Παρασκευής</a>
+        </div>
+      </div>
+      <a href="#announcements">Ανακοινώσεις</a>
+      <a href="#logos">Πνευματικός Λόγος</a>
+      <a href="#media">Φωτογραφίες</a>
+      <a href="#charity">Φιλανθρωπία</a>
+      <a href="#volunteer">Εθελοντισμός</a>
+      <a href="#youth">Κατηχητικό</a>
+      <a href="#saints">Άγιοι</a>
+      <a href="#library">Βιβλιοθήκη</a>
+      <a href="#contact">Επικοινωνία</a>
+    </nav>
+
+    <section id="home">
+      <h2>Αρχική Σελίδα</h2>
+      <p>
+        Καλωσορίσατε στην επίσημη ιστοσελίδα του Ιερού Ναού μας. Εδώ θα βρείτε
+        πληροφορίες για τη λατρευτική ζωή, την ιστορία και το φιλανθρωπικό έργο
+        της ενορίας.
+      </p>
+    </section>
+
+    <section id="history">
+      <h2>Ιστορία του Ναού</h2>
+      <p>Ο Ιερός Ναός ιδρύθηκε …</p>
+    </section>
+
+    <section id="program">
+      <h2>Ιερές Ακολουθίες & Πρόγραμμα</h2>
+      <ul>
+        <li>Θεία Λειτουργία</li>
+        <li>Εσπερινοί & Αγρυπνίες</li>
+        <li>Εορτές & Πανηγύρεις</li>
+      </ul>
+    </section>
+
+    <section id="logos">
+      <h2>Πνευματικός Λόγος</h2>
+
+      <article>
+        <h3>Η αξία της προσευχής</h3>
+        <p>
+          Σύντομο κείμενο με τις βασικές αρχές και πρακτικές της προσευχής για
+          καθημερινή πνευματική ζωή.
+        </p>
+        <a href="logos/prayer.html">Διαβάστε περισσότερα</a>
+      </article>
+
+      <article>
+        <h3>Η ελπίδα και η πίστη</h3>
+        <p>
+          Πώς η πίστη μας βοηθά να αντιμετωπίζουμε τις δυσκολίες της
+          καθημερινότητας.
+        </p>
+        <a href="logos/faith.html">Διαβάστε περισσότερα</a>
+      </article>
+
+      <article>
+        <h3>Η σημασία της συγχώρεσης</h3>
+        <p>
+          Σκέψεις και πρακτικές για το πώς η συγχώρεση απελευθερώνει την ψυχή
+          μας.
+        </p>
+        <a href="logos/forgiveness.html">Διαβάστε περισσότερα</a>
+      </article>
+
+      <article>
+        <h3>Η αγάπη στον πλησίον</h3>
+        <p>
+          Τρόποι να ζούμε την αγάπη στην καθημερινή μας ζωή, εμπνέοντας και
+          βοηθώντας τους άλλους.
+        </p>
+        <a href="logos/love.html">Διαβάστε περισσότερα</a>
+      </article>
+
+      <article>
+        <h3>Πνευματική ανάπτυξη μέσω των ακολουθιών</h3>
+        <p>
+          Πώς η συμμετοχή στις ακολουθίες ενισχύει την πνευματική μας πορεία και
+          τη σύνδεση με την κοινότητα.
+        </p>
+        <a href="logos/liturgies.html">Διαβάστε περισσότερα</a>
+      </article>
+    </section>
+
+    <section id="actions">
+      <h2>Τρέχουσες Δράσεις</h2>
+      <div class="actions-wrapper">
+        <div class="action-card">
+          <h3>Εθελοντική Συλλογή Τροφίμων</h3>
+          <p>Σάββατο 3 Ιανουαρίου, 10:00-14:00</p>
+        </div>
+        <div class="action-card">
+          <h3>Κατηχητικό Τμήμα Νέων</h3>
+          <p>Κάθε Κυριακή, 11:00-13:00</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="media" class="gallery-section">
+      <h2>Ενοριακές Συνάξεις</h2>
+
+      <div class="gallery-wrapper">
+        <button class="gallery-btn prev">&#10094;</button>
+
+        <div class="gallery-frame">
+          <img
+            src="assets/img/gallery1.png"
+            class="gallery-image active"
+            alt="Φωτογραφία 1"
+          />
+          <img
+            src="assets/img/gallery2.png"
+            class="gallery-image"
+            alt="Φωτογραφία 2"
+          />
+          <img
+            src="assets/img/gallery3.jpg"
+            class="gallery-image"
+            alt="Φωτογραφία 3"
+          />
+        </div>
+
+        <button class="gallery-btn next">&#10095;</button>
+      </div>
+
+      <a href="gallery.html" class="gallery-more">ΠΕΡΙΣΣΟΤΕΡΑ</a>
+    </section>
+
+    <section id="contact">
+      <h2>Επικοινωνία</h2>
+      <p><strong>Διεύθυνση:</strong> ……………</p>
+      <p><strong>Τηλέφωνο:</strong> ……………</p>
+      <p><strong>Email:</strong> ……………</p>
+    </section>
+
+    <section id="newsletter">
+      <h2>Εγγραφή για Ενημερώσεις</h2>
+      <form>
+        <input type="email" placeholder="Email σας" required />
+        <button type="submit">Εγγραφή</button>
+      </form>
+    </section>
+
+    <footer>
+      <p>© Ιερός Ναός – Με σεβασμό στην Παράδοση</p>
+    </footer>
+
+    <script>
+      const images = document.querySelectorAll(".gallery-image");
+      let index = 0;
+
+      function nextImage() {
+        images[index].classList.remove("active");
+        index = (index + 1) % images.length;
+        images[index].classList.add("active");
+      }
+
+      function prevImage() {
+        images[index].classList.remove("active");
+        index = (index - 1 + images.length) % images.length;
+        images[index].classList.add("active");
+      }
+
+      document.querySelector(".next").addEventListener("click", nextImage);
+      document.querySelector(".prev").addEventListener("click", prevImage);
+
+      // Autoplay every 5 seconds
+      setInterval(nextImage, 5000);
+    </script>
+  </body>
+</html>

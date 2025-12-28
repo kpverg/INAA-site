@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="el">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ιερός Ναός — Ι.Ν. Αγ. Παρασκευής</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Open Sans", sans-serif;
+        background: #f2f3f5;
+        color: #333;
+        line-height: 1.8;
+      }
+      header {
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+          ),
+          url("../assets/img/Agios_Athanasios.jpg"),
+          url("../assets/img/wood.jpg");
+        background-size: cover, contain, cover;
+        background-repeat: no-repeat, no-repeat, no-repeat;
+        background-position: center, center, center;
+        color: #fff;
+        padding: 90px 20px;
+        text-align: center;
+        position: relative;
+      }
+      .logo-link {
+        position: absolute;
+        top: 10px;
+        left: 20px;
+      }
+      .logo-link img {
+        height: 250px;
+        width: auto;
+        opacity: 0.95;
+        transition: opacity 0.3s ease;
+      }
+      .logo-link img:hover {
+        opacity: 1;
+      }
+      header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+      }
+      header p {
+        font-size: 18px;
+        opacity: 0.9;
+      }
+      nav {
+        background: #2f4f4f;
+        padding: 12px 10px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      nav a {
+        color: #f5f5f5;
+        margin: 0 12px;
+        text-decoration: none;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .dropbtn {
+        background: transparent;
+        border: none;
+        color: #f5f5f5;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        margin: 0 12px;
+        padding: 0;
+      }
+      .dropbtn:hover {
+        text-decoration: underline;
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        left: 0;
+        top: 100%;
+        min-width: 220px;
+        background: linear-gradient(180deg, #3a3f40 0%, #2f4f4f 100%);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        border-radius: 4px;
+        padding: 10px 0;
+        z-index: 1001;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .dropdown-content a {
+        color: #f5f5f5;
+        padding: 8px 14px;
+        text-decoration: none;
+        display: block;
+        font-size: 14px;
+      }
+      .dropdown-content a:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      main {
+        max-width: 1000px;
+        background: #fff;
+        margin: 40px auto;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      }
+      h2 {
+        font-family: "Playfair Display", serif;
+        color: #2f4f4f;
+        font-size: 28px;
+        margin-bottom: 16px;
+      }
+      .breadcrumb {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      footer {
+        background: #2f4f4f;
+        color: #f5f5f5;
+        text-align: center;
+        padding: 30px 15px;
+        font-size: 14px;
+      }
+      footer p {
+        margin: 0;
+        opacity: 0.85;
+      }
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 18px;
+        }
+        main {
+          margin: 20px 15px;
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../index.html" class="logo-link" aria-label="Αρχική σελίδα">
+        <img src="../assets/img/inaa.png" alt="Logo" />
+      </a>
+      <h1>Ι.Ν. Αγ. Παρασκευής</h1>
+      <p>Πληροφορίες για τον Ιερό Ναό Αγίας Παρασκευής</p>
+    </header>
+
+    <nav>
+      <a href="../index.html#home">Αρχική</a>
+      <a href="../index.html#history">Ιστορία</a>
+      <a href="../index.html#program">Ακολουθίες</a>
+      <div class="dropdown">
+        <button class="dropbtn" aria-haspopup="true" aria-expanded="false">
+          Μυστήρια
+        </button>
+        <div class="dropdown-content" role="menu" aria-label="Μυστήρια">
+          <a href="../mysteria/mysteria-exomologisi.html">Εξομολόγηση</a>
+          <a href="../mysteria/mysteria-vaptisi.html">Βάπτιση</a>
+          <a href="../mysteria/mysteria-gamos.html">Γάμος</a>
+          <a href="../mysteria/mysteria-agamias.html">Πιστοποιητικό αγαμίας</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn" aria-haspopup="true" aria-expanded="false">
+          Ναοί
+        </button>
+        <div class="dropdown-content" role="menu" aria-label="Ναοί">
+          <a href="naoi-agios-athanasios.html">Ι.Ν. Αγ. Αθανασίου</a>
+          <a href="naoi-agia-paraskevi.html">Ι.Ν. Αγ. Παρασκευής</a>
+        </div>
+      </div>
+      <a href="../index.html#announcements">Ανακοινώσεις</a>
+      <a href="../index.html#logos">Πνευματικός Λόγος</a>
+      <a href="../index.html#media">Φωτογραφίες</a>
+      <a href="../index.html#charity">Φιλανθρωπία</a>
+      <a href="../index.html#volunteer">Εθελοντισμός</a>
+      <a href="../index.html#youth">Κατηχητικό</a>
+      <a href="index.html#saints">Άγιοι</a>
+      <a href="index.html#library">Βιβλιοθήκη</a>
+      <a href="index.html#contact">Επικοινωνία</a>
+    </nav>
+
+    <main>
+      <div class="breadcrumb">Ναοί / Ι.Ν. Αγ. Παρασκευής</div>
+      <h2>Ιερός Ναός Αγίας Παρασκευής</h2>
+      <p>
+        Προσθέστε εδώ πληροφορίες για τον ναό, ιστορία, ωράριο λειτουργιών,
+        διεύθυνση κ.λπ.
+      </p>
+    </main>
+
+    <footer>
+      <p>© Ιερός Ναός – Με σεβασμό στην Παράδοση</p>
+    </footer>
+  </body>
+</html>
